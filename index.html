@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>For You, Always 💗 | A Keepsake of Love</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(145deg, #FFF8F5 0%, #FADADD 100%);
+            font-family: 'Quicksand', system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            color: #3a2a2f;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap');
+
+        h1, h2, h3, .handwritten, .letter-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .handwritten, .typewriter-text, .letter-content {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 500;
+            line-height: 1.7;
+        }
+
+        .floating-lily {
+            position: fixed;
+            pointer-events: none;
+            z-index: 10;
+            opacity: 0.6;
+            font-size: 1.6rem;
+            user-select: none;
+            animation: floatPetals 18s infinite linear;
+        }
+
+        @keyframes floatPetals {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+        }
+
+        .sparkle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: #F4C542;
+            border-radius: 50%;
+            pointer-events: none;
+            filter: blur(1px);
+            animation: sparkleGlow 2s ease-out forwards;
+            z-index: 20;
+        }
+
+        @keyframes sparkleGlow {
+            0% { opacity: 1; transform: scale(1); background: #fff3c9; box-shadow: 0 0 6px gold; }
+            100% { opacity: 0; transform: scale(0); background: #F4C542; }
+        }
+
+        .envelope-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(250, 218, 221, 0.96);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            transition: opacity 1s ease;
+            cursor: pointer;
+        }
+
+        .envelope {
+            width: 320px;
+            max-width: 85vw;
+            background: #FFF8F5;
+            border-radius: 30px 30px 20px 20px;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.1), 0 0 0 1px #f7cfcf inset;
+            position: relative;
+            transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            animation: gentleGlow 2s infinite;
+        }
+
+        .envelope:hover { transform: scale(1.02); }
+
+        @keyframes gentleGlow {
+            0% { box-shadow: 0 10px 30px rgba(244, 197, 66, 0.2); }
+            100% { box-shadow: 0 15px 35px rgba(244, 197, 66, 0.4); }
+        }
+
+        .envelope-front {
+            background: linear-gradient(135deg, #FFFAF0, #FADADD);
+            padding: 2rem 1rem;
+            border-radius: inherit;
+            text-align: center;
+            position: relative;
+        }
+
+        .bow-icon {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.05));
+        }
+
+        .typewriter-place {
+            font-size: 1.2rem;
+            margin: 1rem 0;
+            color: #8E4A62;
+            min-height: 3rem;
+            font-family: 'Courier New', monospace;
+        }
+
+        .envelope-sub {
+            font-size: 0.9rem;
+            color: #b3847b;
+        }
+
+        .envelope.open .envelope-front { animation: slideUp 0.6s forwards; }
+        @keyframes slideUp { to { transform: translateY(-80px); opacity: 0; visibility: hidden; } }
+
+        .main-website {
+            opacity: 0;
+            transition: opacity 1.2s ease;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 248, 245, 0.9);
+            backdrop-filter: blur(12px);
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid #f0cfcf;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #8E4A62;
+            padding: 0.4rem 0.9rem;
+            border-radius: 40px;
+            transition: all 0.2s;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .nav-btn:hover { background: #F48FB1; color: white; transform: scale(1.02); }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,248,245,0.96);
+            backdrop-filter: blur(16px);
+            justify-content: space-around;
+            padding: 0.7rem 0.5rem;
+            border-top: 1px solid #ffd9df;
+            z-index: 200;
+        }
+
+        .mobile-nav button {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: #B77B82;
+            padding: 0.3rem;
+        }
+
+        section {
+            padding: 4rem 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .letter-card {
+            background: #FFFCF5;
+            border-radius: 48px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            border: 1px solid #FADADD;
+            position: relative;
+        }
+
+        .letter-card::before {
+            content: "🌸";
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            font-size: 1.5rem;
+            opacity: 0.6;
+        }
+
+        .letter-card::after {
+            content: "🎀";
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            opacity: 0.6;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .appreciation-card {
+            background: #FFFFFFCC;
+            backdrop-filter: blur(8px);
+            border-radius: 48px 28px 48px 28px;
+            padding: 1.5rem;
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            cursor: pointer;
+            border: 1px solid #ffe4e1;
+            text-align: center;
+        }
+
+        .appreciation-card:hover { transform: translateY(-8px) scale(1.01); background: #fff0ed; }
+
+        .memory-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.7rem;
+            margin-top: 2rem;
+        }
+
+        .polaroid {
+            background: #FFF9F0;
+            padding: 0.8rem 0.8rem 1.2rem;
+            border-radius: 18px;
+            box-shadow: 6px 6px 18px rgba(0,0,0,0.05);
+            transition: 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            cursor: pointer;
+            border: 1px solid #ffe0db;
+            position: relative;
+            text-align: center;
+        }
+
+        .polaroid:hover { transform: translateY(-5px) rotate(1deg); box-shadow: 0 15px 25px rgba(0,0,0,0.1); }
+
+        .polaroid .memory-icon {
+            font-size: 3.5rem;
+            margin: 1rem 0;
+            transition: transform 0.2s;
+        }
+
+        .polaroid:hover .memory-icon { transform: scale(1.05); }
+
+        .polaroid .memory-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #8E4A62;
+            margin: 0.5rem 0;
+        }
+
+        .polaroid .caption {
+            font-size: 0.75rem;
+            text-align: center;
+            margin-top: 0.4rem;
+            color: #b3847b;
+            font-style: italic;
+        }
+
+        .polaroid::after {
+            content: "🎀";
+            position: absolute;
+            top: -8px;
+            right: 12px;
+            font-size: 1rem;
+            opacity: 0.7;
+            transform: rotate(15deg);
+        }
+
+        /* Secret message modal */
+        .secret-message-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(12px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1500;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .secret-card {
+            background: linear-gradient(135deg, #FFF8F5, #FFEFE8);
+            max-width: 90vw;
+            width: 450px;
+            border-radius: 48px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.2);
+            border: 2px solid #F4C542;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+            cursor: default;
+        }
+
+        .secret-card h3 {
+            font-size: 1.6rem;
+            color: #8E4A62;
+            margin-bottom: 1rem;
+        }
+
+        .secret-card p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #4a2c36;
+            margin: 1rem 0;
+        }
+
+        .secret-card .close-secret {
+            background: #F4C542;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-weight: bold;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .secret-card .close-secret:hover { background: #e6b13a; transform: scale(1.02); }
+
+        .secret-card .bow-deco {
+            font-size: 2rem;
+            margin-top: 0.5rem;
+        }
+
+        .timeline-item {
+            background: #fff0ea;
+            margin: 1rem auto;
+            max-width: 550px;
+            padding: 1rem 1.6rem;
+            border-radius: 60px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 0.6s;
+            font-weight: 500;
+            border-left: 6px solid #F4C542;
+        }
+
+        .jar-container {
+            background: rgba(255,235,225,0.6);
+            border-radius: 80px;
+            padding: 1.8rem;
+            text-align: center;
+        }
+
+        .notes-jar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .note {
+            background: #FFF0E7;
+            padding: 0.7rem 1.2rem;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            font-size: 0.9rem;
+        }
+
+        .note:hover { transform: scale(1.05); background: #FCE4EC; }
+
+        .lock-section {
+            background: #FFF4F0;
+            border-radius: 42px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .pin-pad {
+            display: grid;
+            grid-template-columns: repeat(3, 70px);
+            gap: 12px;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+
+        .pin-btn {
+            background: #FFE8E3;
+            border: none;
+            font-size: 1.6rem;
+            padding: 12px;
+            border-radius: 60px;
+            font-weight: bold;
+            color: #5a3a44;
+            cursor: pointer;
+            transition: 0.05s linear;
+        }
+
+        .pin-btn:active { transform: scale(0.95); background: #F4C542; }
+
+        .secret-letter-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 1.2s ease-out;
+            background: #FFF8F0;
+            border-radius: 38px;
+            margin-top: 1rem;
+            text-align: left;
+        }
+
+        .show-secret {
+            max-height: 2000px;
+            padding: 1.8rem;
+        }
+
+        .final-heart {
+            text-align: center;
+            font-size: 1.8rem;
+            background: radial-gradient(circle at center, #FADADD, transparent);
+            padding: 3rem;
+            border-radius: 100px;
+        }
+
+        @media (max-width: 720px) {
+            .navbar { display: none; }
+            .mobile-nav { display: flex; }
+            section { padding: 3rem 1rem; }
+            .pin-pad { gap: 8px; grid-template-columns: repeat(3, 60px); }
+            .letter-card { padding: 1.5rem; }
+            .memory-gallery { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+        }
+
+        .btn-gold {
+            background: #F4C542;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            font-weight: bold;
+            color: #5b2e3b;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-gold:hover { background: #e6b13a; transform: scale(1.02); }
+
+        .shake {
+            animation: shakeAnim 0.3s ease-in-out 0s 2;
+        }
+
+        @keyframes shakeAnim {
+            0%,100%{ transform: translateX(0); }
+            25%{ transform: translateX(-5px); }
+            75%{ transform: translateX(5px); }
+        }
+
+        .glow-success {
+            animation: successGlow 0.8s ease-out;
+        }
+
+        @keyframes successGlow {
+            0% { box-shadow: 0 0 0 0 #F4C542; }
+            50% { box-shadow: 0 0 30px 15px #F4C542; }
+            100% { box-shadow: 0 0 0 0 #F4C542; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="envelope-overlay" id="envelopeOverlay">
+    <div class="envelope" id="envelope">
+        <div class="envelope-front">
+            <div class="bow-icon">🎀🌸🎀</div>
+            <div class="typewriter-place" id="typewriterMsg"></div>
+            <div class="envelope-sub">Open when you're ready 💗</div>
+            <div style="margin-top: 20px;">✧ lily petals floating for you ✧</div>
+        </div>
+    </div>
+</div>
+
+<div class="main-website" id="mainSite" style="opacity:0">
+    <div class="navbar" id="navBar">
+        <button class="nav-btn" data-section="letter">💌 Letter</button>
+        <button class="nav-btn" data-section="appreciation">🌸 Appreciation</button>
+        <button class="nav-btn" data-section="memories">📸 Memories</button>
+        <button class="nav-btn" data-section="timeline">✨ Reasons</button>
+        <button class="nav-btn" data-section="jar">🏺 Notes Jar</button>
+        <button class="nav-btn" data-section="secret">🔒 Secret</button>
+        <button class="nav-btn" data-section="closing">💖 Closing</button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+        <button data-section="letter">💌</button>
+        <button data-section="appreciation">🌸</button>
+        <button data-section="memories">📸</button>
+        <button data-section="timeline">✨</button>
+        <button data-section="jar">🏺</button>
+        <button data-section="secret">🔒</button>
+        <button data-section="closing">💖</button>
+    </div>
+
+    <!-- SECTION 1: WELCOME LETTER -->
+    <section id="letter">
+        <div class="letter-card">
+            <h2 style="text-align:center; margin-bottom:1.5rem;">✨ A Letter For You ✨</h2>
+            <div class="letter-content" style="font-size:1rem; color:#4a2c36;">
+                <p>I know you might be wondering what the special occasion is for me to do something like this, but I just want to show you how special you are to me in many more ways. Every day with you is a blessing.</p>
+                <br>
+                <p>There isn't a birthday today. There isn't an anniversary. There isn't a milestone we're celebrating. There is simply you and sometimes, that's more than enough reason to put my feelings into words.</p>
+                <br>
+                <p>I don't think I tell you enough how much you mean to me. How much brighter my days feel because you're in them. How even the simplest conversations with you can turn an ordinary day into one I'll remember with a smile. You have a way of making life feel lighter, warmer, and a little more beautiful than it did before.</p>
+                <br>
+                <p>Thank you for being you. Thank you for your kindness, your patience, your laughter, and all the little things you do that you probably don't even realize make such a difference. Thank you for the comfort you bring, for the memories we've made, and for the countless moments that have quietly become some of my favorites.</p>
+                <br>
+                <p>I love the way you exist in my life. Not because you have to, but because you choose to. And that choice is something I never take for granted.</p>
+                <br>
+                <p>If I could give you one thing, it would be the ability to see yourself through my eyes. You would see someone incredibly special, someone who deserves every bit of happiness, every dream fulfilled, and every beautiful thing life has to offer.</p>
+                <br>
+                <p>So no, there isn't a special occasion.</p>
+                <p>This letter exists simply because you do.</p>
+                <p>And because sometimes the heart doesn't need a reason to remind someone how loved they are.</p>
+                <br>
+                <p style="font-family: 'Cormorant Garamond', serif; font-size:1.2rem;">With all my love,</p>
+                <p style="font-family: 'Cormorant Garamond', serif; font-size:1.2rem;">Yours, always. 💗</p>
+            </div>
+            <div style="text-align:center; margin-top:20px;">🌸 🎀 🌸</div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: APPRECIATION -->
+    <section id="appreciation">
+        <h2 style="font-size:2rem; text-align:center;">💖 Things I Appreciate About You 💖</h2>
+        <div class="card-grid" id="appreciationGrid"></div>
+    </section>
+
+    <!-- SECTION 3: MEMORY GALLERY - SECRET MESSAGES -->
+    <section id="memories">
+        <h2 style="text-align:center;">📷 Our Favorite Memories 📷</h2>
+        <p style="text-align:center; margin-bottom:1rem; color:#8E4A62;">💗 Tap any memory to reveal a secret message just for you 💗</p>
+        <div class="memory-gallery" id="memoryGallery"></div>
+    </section>
+
+    <!-- Secret Message Modal -->
+    <div id="secretModal" class="secret-message-modal">
+        <div class="secret-card">
+            <div class="bow-deco">🎀</div>
+            <h3 id="modalTitle">💖 A Secret Memory 💖</h3>
+            <p id="modalMessage"></p>
+            <button class="close-secret" onclick="closeSecretModal()">Close &hearts;</button>
+            <div class="bow-deco">🌸</div>
+        </div>
+    </div>
+
+    <!-- SECTION 4: REASONS TIMELINE -->
+    <section id="timeline">
+        <h2 style="text-align:center;">🌟 Reasons You Are Special 🌟</h2>
+        <div id="timelineList" style="margin-top:2rem;"></div>
+    </section>
+
+    <!-- SECTION 5: NOTES JAR -->
+    <section id="jar">
+        <div class="jar-container">
+            <h2>💝 Sweet Notes Jar 💝</h2>
+            <div class="notes-jar" id="notesJar"></div>
+            <div id="noteMessage" style="margin-top:1rem; font-style:italic; color:#8E4A62; min-height:60px;"></div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: SECRET LETTER -->
+    <section id="secret">
+        <div class="lock-section" id="lockSection">
+            <h2>🔒 A Letter Hidden Away 🔒</h2>
+            <p>Only those who know the code can read what's inside.</p>
+            <div id="pinDisplay" style="font-size:1.8rem; letter-spacing:10px; margin:0.5rem; font-family:monospace;">______</div>
+            <div class="pin-pad" id="pinPad"></div>
+            <button id="clearPin" class="btn-gold">Clear</button>
+            <div id="secretUnlockMessage" style="color:#D14B6B; margin-top:10px;"></div>
+            <div id="secretLetterReveal" class="secret-letter-content">
+                <div id="fullSecretLetter" style="line-height:1.7;"></div>
+                <button id="readAgainBtn" style="margin-top:1rem;" class="btn-gold">📖 Read Again</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: CLOSING -->
+    <section id="closing">
+        <div class="final-heart">
+            <p style="font-size:1.6rem;">If There Is One Thing I Hope You Remember...</p>
+            <p style="font-size:2rem; font-weight:bold;">✨ You are appreciated.<br> You are valued.<br> You are important.<br> You are loved. ✨</p>
+            <p style="font-size:1.2rem;">And you deserve every beautiful thing life has to offer.</p>
+            <div style="font-size:3rem; margin-top:20px;">💗 💫 🌸 🎀</div>
+        </div>
+    </section>
+</div>
+
+<script>
+    // ENVELOPE TYPEWRITER
+    const typewriterEl = document.getElementById('typewriterMsg');
+    const text = "You have a letter waiting for you...";
+    let idx = 0;
+    function typeEffect() {
+        if(idx < text.length) {
+            typewriterEl.innerHTML += text.charAt(idx);
+            idx++;
+            setTimeout(typeEffect, 65);
+        }
+    }
+    typeEffect();
+
+    // OPEN ENVELOPE
+    const envelopeOverlay = document.getElementById('envelopeOverlay');
+    const mainSite = document.getElementById('mainSite');
+    envelopeOverlay.addEventListener('click', () => {
+        document.getElementById('envelope').classList.add('open');
+        setTimeout(() => {
+            envelopeOverlay.style.opacity = '0';
+            setTimeout(() => {
+                envelopeOverlay.style.display = 'none';
+                mainSite.style.opacity = '1';
+                createConfettiBurst();
+                startFloatingLilies();
+                startSparklesInterval();
+            }, 800);
+        }, 400);
+    });
+
+    function createConfettiBurst() {
+        const icons = ['🌸','💗','✨','🎀','⭐','🌷','💖'];
+        for(let i=0;i<120;i++) {
+            let conf = document.createElement('div');
+            conf.innerHTML = icons[Math.floor(Math.random()*icons.length)];
+            conf.style.position = 'fixed';
+            conf.style.left = Math.random()*100+'%';
+            conf.style.top = '-30px';
+            conf.style.fontSize = (1+Math.random()*1.5)+'rem';
+            conf.style.pointerEvents='none';
+            conf.style.zIndex='999';
+            conf.style.animation = `fall ${1.2+Math.random()*2}s linear forwards`;
+            document.body.appendChild(conf);
+            setTimeout(()=>conf.remove(),2500);
+        }
+    }
+    const styleSheet = document.createElement("style");
+    styleSheet.textContent = `@keyframes fall { to { transform: translateY(100vh) rotate(360deg); opacity:0; } }`;
+    document.head.appendChild(styleSheet);
+
+    function startFloatingLilies() {
+        setInterval(()=>{
+            let lily = document.createElement('div');
+            lily.className = 'floating-lily';
+            lily.innerHTML = ['🌸','🌷','🎀','🌺','⭐','💮'][Math.floor(Math.random()*6)];
+            lily.style.left = Math.random() * 100 + '%';
+            lily.style.fontSize = 1.2+Math.random()*1.8+'rem';
+            lily.style.animationDuration = 8+Math.random()*14+'s';
+            document.body.appendChild(lily);
+            setTimeout(()=>lily.remove(),16000);
+        }, 1800);
+    }
+
+    function startSparklesInterval() {
+        setInterval(()=>{
+            for(let s=0;s<3;s++) {
+                let spark = document.createElement('div');
+                spark.className = 'sparkle';
+                spark.style.left = Math.random() * window.innerWidth + 'px';
+                spark.style.top = Math.random() * window.innerHeight + 'px';
+                document.body.appendChild(spark);
+                setTimeout(()=>spark.remove(),2000);
+            }
+        }, 700);
+    }
+
+    // APPRECIATION CARDS
+    const cardsData = [
+        { title: "💗 Your Kindness", desc: "The gentleness you carry inspires everyone around you." },
+        { title: "✨ Your Presence", desc: "Just being around you changes everything for the better." },
+        { title: "🌙 The Comfort You Bring", desc: "Like moonlight after a storm, peaceful and reassuring." },
+        { title: "🌸 Your Smile", desc: "Brightens my universe in ways words cannot describe." },
+        { title: "🤍 The Memories We've Made", desc: "Each one a treasure I hold close to my heart." },
+        { title: "💜 The Way You Make Life Better", desc: "Effortlessly magical, every single day." }
+    ];
+    const grid = document.getElementById('appreciationGrid');
+    cardsData.forEach(c => {
+        let card = document.createElement('div');
+        card.className = 'appreciation-card';
+        card.innerHTML = `<h3>${c.title}</h3><p>${c.desc}</p><small>✨ tap to expand ✨</small>`;
+        card.addEventListener('click', () => {
+            if(card.classList.contains('card-expanded')) {
+                card.classList.remove('card-expanded');
+                card.innerHTML = `<h3>${c.title}</h3><p>${c.desc}</p><small>✨ tap to expand ✨</small>`;
+            } else {
+                card.classList.add('card-expanded');
+                card.innerHTML = `<h3>${c.title}</h3><p>${c.desc} 🌸 I notice and cherish this about you. You mean the world.</p><small>💖 always and forever</small>`;
+            }
+        });
+        grid.appendChild(card);
+    });
+
+    // ========== MEMORY GALLERY WITH SECRET MESSAGES ==========
+    // Each memory has a title, icon, and a secret message revealed on click
+    const memoryItems = [
+        { 
+            icon: "💗", 
+            title: "One of my favorite moments", 
+            teaser: "Spending time with you...",
+            secretMessage: "Spending time with you during when I was supposed to be doing my IT. You made those hours feel like moments I'd choose over and over again. 💗"
+        },
+        { 
+            icon: "🌸", 
+            title: "I still smile when I remember this", 
+            teaser: "The look on your face...",
+            secretMessage: "The look on your face when I got you a birthday present — pure surprise and joy. That expression is etched in my heart forever. 🌸"
+        },
+        { 
+            icon: "🎀", 
+            title: "A memory I'll always treasure", 
+            teaser: "First day we met...",
+            secretMessage: "First day we met — something shifted in the universe that day. I didn't know it yet, but my life had just become so much brighter. 🎀"
+        },
+        { 
+            icon: "✨", 
+            title: "This day meant more than you know", 
+            teaser: "The night I had the longest hug...",
+            secretMessage: "The night I had the longest hug with you — time stood still. In that embrace, I felt completely home. ✨"
+        },
+        { 
+            icon: "💖", 
+            title: "Adorable moments with you", 
+            teaser: "Every moment...",
+            secretMessage: "Every moment. The small laughs, the quiet glances, the inside jokes. Every single second with you is a treasure I collect. 💖"
+        },
+        { 
+            icon: "🌷", 
+            title: "Your presence is my favorite place", 
+            teaser: "Wherever you are...",
+            secretMessage: "Wherever you are feels like the safest, warmest place in the world. Thank you for existing next to me. 🌷"
+        }
+    ];
+    
+    const gallery = document.getElementById('memoryGallery');
+    const modal = document.getElementById('secretModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalMessage = document.getElementById('modalMessage');
+    
+    function openSecretModal(title, message) {
+        modalTitle.innerHTML = `💖 ${title} 💖`;
+        modalMessage.innerHTML = message;
+        modal.style.visibility = 'visible';
+        modal.style.opacity = '1';
+        // Add sparkle burst
+        for(let i=0;i<30;i++) {
+            let spark = document.createElement('div');
+            spark.className = 'sparkle';
+            spark.style.left = Math.random() * window.innerWidth + 'px';
+            spark.style.top = Math.random() * window.innerHeight + 'px';
+            document.body.appendChild(spark);
+            setTimeout(()=>spark.remove(),1500);
+        }
+    }
+    
+    function closeSecretModal() {
+        modal.style.visibility = 'hidden';
+        modal.style.opacity = '0';
+    }
+    
+    // Close modal when clicking outside the card
+    modal.addEventListener('click', (e) => {
+        if(e.target === modal) closeSecretModal();
+    });
+    
+    function buildMemoryGallery() {
+        gallery.innerHTML = '';
+        memoryItems.forEach((item, idx) => {
+            let polaroid = document.createElement('div');
+            polaroid.className = 'polaroid';
+            polaroid.innerHTML = `
+                <div class="memory-icon">${item.icon}</div>
+                <div class="memory-title">${item.title}</div>
+                <div class="caption">${item.teaser} 🎀</div>
+            `;
+            polaroid.addEventListener('click', () => {
+                openSecretModal(item.title, item.secretMessage);
+            });
+            gallery.appendChild(polaroid);
+        });
+    }
+    
+    buildMemoryGallery();
+    
+    // TIMELINE REASONS
+    const reasons = ["Because you listen with your whole heart.", "Because you genuinely care.", "Because you make ordinary moments unforgettable.", "Because you inspire growth in everyone.", "Because you bring peace like a gentle breeze.", "Because you're genuinely irreplaceable.", "Because your existence makes the world warmer."];
+    const timelineDiv = document.getElementById('timelineList');
+    reasons.forEach(r => {
+        let item = document.createElement('div');
+        item.className = 'timeline-item';
+        item.innerText = r + ' 🌸';
+        timelineDiv.appendChild(item);
+    });
+    const observer = new IntersectionObserver((entries)=> {
+        entries.forEach(entry => { if(entry.isIntersecting) { entry.target.style.opacity = '1'; entry.target.style.transform = 'translateY(0)'; } });
+    }, {threshold:0.3});
+    document.querySelectorAll('.timeline-item').forEach(el => observer.observe(el));
+
+    // NOTES JAR
+    const notesList = ["Thank you for existing.", "You make difficult days easier.", "I hope you know how appreciated you are.", "You're one of my favorite people.", "You bring magic into every room.", "Loving you is effortless.", "Your heart is beautiful.", "Every day with you is a gift."];
+    const jarDiv = document.getElementById('notesJar');
+    const noteMsgDiv = document.getElementById('noteMessage');
+    notesList.forEach(n => {
+        let note = document.createElement('div');
+        note.className = 'note';
+        note.innerText = n;
+        note.addEventListener('click', ()=> {
+            noteMsgDiv.innerHTML = `💌 "${n}" 💗<br><span style="font-size:0.8rem;">~ pulled from the heart jar ~</span>`;
+            for(let i=0;i<12;i++) { let s=document.createElement('div'); s.className='sparkle'; s.style.left=Math.random()*window.innerWidth+'px'; s.style.top=Math.random()*window.innerHeight+'px'; document.body.appendChild(s); setTimeout(()=>s.remove(),1500);}
+        });
+        jarDiv.appendChild(note);
+    });
+
+    // SECRET LETTER PIN (112024)
+    let enteredPin = "";
+    const pinDisplay = document.getElementById('pinDisplay');
+    const pinPadDiv = document.getElementById('pinPad');
+    const secretDiv = document.getElementById('secretLetterReveal');
+    const fullSecretDiv = document.getElementById('fullSecretLetter');
+    const secretFullText = `Congratulations on unlocking the secret letter.<br><br>If you've made it this far, then there's something I want to say with complete honesty.<br><br>I know I have disappointed you more times than I ever should have. I know there have been moments when my actions, my words, or my decisions have caused you pain, worry, frustration, or sadness. Whether knowingly or unknowingly, I understand that I have hurt someone who never deserved that from me, and for that, I am truly sorry.<br><br>I also know that this isn't the first time I've asked for forgiveness. Because of that, I understand if words alone don't carry the weight they once did. Trust isn't restored through promises, apologies, or letters like this. It's rebuilt through consistency, patience, effort, and time. I know that now more than ever.<br><br>Still, I wanted to write this because I never want you to doubt how sincere I am. I never want you to think that I take your feelings lightly or that I fail to recognize the impact my actions have had. The truth is that I carry those mistakes with me, not because I want to dwell on them, but because I want to learn from them and become better because of them.<br><br>I know this letter isn't enough. It cannot undo the past, erase hurt, or instantly repair what has been damaged. But I hope it shows you something important: that I am intentional. That I am sincere. That my regret is genuine, and that my desire to do better is real.<br><br>You mean far more to me than I have ever properly expressed. You have brought comfort during difficult moments, happiness when I least expected it, and memories that I will always cherish. You've been someone I could laugh with, confide in, learn from, and care about deeply. And somewhere along the way, you became one of the most important people in my life.<br><br>What I appreciate most isn't perfection. It's you. Your heart, your character, your kindness, your strength, your flaws, your dreams, and all the little things that make you who you are. You have a way of making ordinary moments feel meaningful, and your presence has brought more light into my life than you probably realize.<br><br>No matter what happens moving forward, I will always be grateful for you. Grateful that our paths crossed. Grateful for every conversation, every memory, every lesson, and every moment we shared together.<br><br>I cannot change what has already happened. What I can do is acknowledge it, learn from it, and continue striving to become someone better than I was yesterday.<br><br>You deserve honesty.<br>You deserve effort.<br>You deserve consistency.<br>You deserve to be valued.<br><br>And whether you fully believe it right now or not, those are things I genuinely want for you and things I hope my actions will continue to reflect.<br><br>Thank you for taking the time to read this.<br>And thank you for being someone worth growing for, worth becoming better for, and worth appreciating every single day.<br><br>Always. 💗`;
+    fullSecretDiv.innerHTML = secretFullText;
+
+    function updatePinDisplay() { pinDisplay.innerText = enteredPin.padEnd(6,'_'); }
+    for(let i=0;i<=9;i++) {
+        let btn = document.createElement('button');
+        btn.innerText = i;
+        btn.className = 'pin-btn';
+        btn.addEventListener('click', ()=>{
+            if(enteredPin.length < 6) { enteredPin += i; updatePinDisplay(); }
+            if(enteredPin.length === 6) { verifyPin(); }
+        });
+        pinPadDiv.appendChild(btn);
+    }
+    document.getElementById('clearPin').addEventListener('click', ()=>{ enteredPin = ""; updatePinDisplay(); secretDiv.classList.remove('show-secret'); document.getElementById('secretUnlockMessage').innerHTML = ''; });
+    function verifyPin() {
+        if(enteredPin === "112024") {
+            secretDiv.classList.add('show-secret');
+            document.getElementById('secretUnlockMessage').innerHTML = '💗✨ Secret Letter Unlocked! A treasure revealed ✨💗';
+            createConfettiBurst();
+            document.getElementById('lockSection').classList.add('glow-success');
+            setTimeout(()=>document.getElementById('lockSection').classList.remove('glow-success'),1000);
+            for(let i=0;i<30;i++) startSparklesInterval();
+        } else {
+            document.getElementById('secretUnlockMessage').innerHTML = '💔 Wrong code. Please try again. 💔';
+            const lockDiv = document.querySelector('.lock-section');
+            lockDiv.classList.add('shake');
+            setTimeout(()=>lockDiv.classList.remove('shake'),500);
+            enteredPin = ""; updatePinDisplay();
+        }
+    }
+    document.getElementById('readAgainBtn').addEventListener('click', ()=>{
+        secretDiv.classList.add('show-secret');
+        document.getElementById('secretUnlockMessage').innerHTML = '🌸 The letter unfolds once more with love. 🌸';
+    });
+
+    // SMOOTH SCROLLING NAVIGATION
+    function scrollToSection(id) { document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+    document.querySelectorAll('.nav-btn, .mobile-nav button').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const sectionId = btn.getAttribute('data-section');
+            if(sectionId) scrollToSection(sectionId);
+        });
+    });
+
+    // initial floating elements
+    setTimeout(()=>{ startFloatingLilies(); startSparklesInterval(); }, 500);
+</script>
+</body>
+</html>
